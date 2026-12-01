@@ -31,15 +31,9 @@ Le **solde reporté** explique chaque mouvement non réglé avec le reversement 
 
 **Document pour la banque.** Chaque envoi de virements produit un ordre de virements numéroté (`OV-date-n`, `transferOrderHtml` dans `financeDocs.ts`) : bénéficiaires, IBAN, montants, total, cases de signature du responsable et cachet. L'agence peut en envoyer plusieurs, sur plusieurs jours, selon les loyers encaissés. L'écran Reversements garde la liste des ordres déjà envoyés, chacun réimprimable.
 
-**Relevés de gestion.** Les charges courantes se saisissent au fil du mois : au début du mois suivant, tous les relevés des propriétaires déjà reversés sont prêts (alerte « N relevés de gestion prêts à envoyer » dans « Cette semaine » ; `releveReady` dans `selectors.ts`). Pour les autres, le loyer n'a pas été encaissé.
+**Relevés de gestion.** Un relevé est prêt dès que le reversement du propriétaire est transmis ou confirmé : le loyer est connu et les charges sont imputées, il n'y a pas à attendre la fin du mois (`releveReady`, `selectors.ts`). Pour les autres propriétaires, le loyer n'a pas été encaissé. L'alerte « Relevés de gestion · N » (Carte, « Cette semaine ») renvoie à l'onglet Relevés de gestion existant : l'agence vérifie, ajoute ou non des factures, puis clique sur « Générer ce relevé » (ou « Générer les N relevés prêts »).
 
-**Étapes** : calculé (À préparer) → Approuvé → Transmis à la banque → Confirmé par relevé. Le montant transmis est figé au moment de la transmission.
-
-Un reversement peut être **Bloqué** : par exemple « IBAN modifié récemment : confirmation du propriétaire requise avant tout virement. » Il peut aussi être Rejeté ou Annulé.
-
-Un compte propriétaire au net négatif est « débiteur » et signalé dans les contrôles du mois.
-
-En comptabilité, le virement se répartit entre les lots du propriétaire au prorata de leur net.
+**Factures jointes.** Un relevé peut recevoir une ou plusieurs factures du propriétaire (hors facture d'honoraires). Au produit réel, celles dont la dépense est déduite du net du mois sont proposées d'office ; l'agence en ajoute ou en retire avant de générer. Générées, elles sont annexées au PDF (une page par facture) et rangées dans le sous-dossier du propriétaire du .zip. La maquette garde le lien mais ne les joint pas encore au PDF.
 
 ## Chiffres, délais, cas
 | Élément | Valeur |
