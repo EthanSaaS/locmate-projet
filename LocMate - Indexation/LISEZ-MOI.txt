@@ -1,0 +1,30 @@
+LocMate · L'indexation des loyers
+Ce dossier accompagne la note (26 novembre 2026).
+
+LocMate - Indexation des loyers.pdf
+    La note, six pages : ce que LocMate fait tout seul, un bail suivi écran par écran,
+    le calcul et son code, la lecture des indices, la part de l'agence.
+
+captures/
+    Les écrans de LocMate en pleine taille, dans l'ordre du parcours (01 à 09), et les
+    deux PDF que LocMate génère : l'avis d'échéance après la révision (07) et le
+    courrier au locataire (08).
+
+textes-des-ecrans.txt
+    Les textes exacts des écrans de l'indexation : libellés, messages, courrier.
+
+code/reviser-loyer.js
+    Le calcul en version courte, à coller dans la maquette, avec un exemple.
+    Mêmes résultats que LocMate, au centime.
+
+code/locmate/calcul/
+    Le code de LocMate : le calcul d'une révision (revise.ts), les révisions dues et
+    leurs dates (revisions.ts), la clause du bail (terms.ts), les trimestres
+    (quarters.ts), l'arithmétique exacte (decimal.ts), la saisie manuelle d'un indice
+    (manual.ts) et les tests (indexation.test.ts).
+
+code/locmate/indices-insee/
+    La lecture quotidienne des indices à l'INSEE (insee.ts, index-values.ts, indices.ts).
+
+Les captures viennent de notre jeu de démonstration : le bail de Paolo Bianchi
+n'est pas dans les données du site de test.

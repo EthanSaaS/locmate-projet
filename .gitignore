@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+dist-*/
+*.tsbuildinfo
+# Rendus vidéo et audio générés : lourds, régénérables, à sauvegarder à part
+video/
+*.mp3
+*.mp4
+*.mov
+# maquette a son propre dépôt git ; conseil-locmate est un clone d'un dépôt tiers
+maquette/
+conseil-locmate/
+LP LOCMATE/

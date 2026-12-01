@@ -1,0 +1,267 @@
+Les textes des écrans de l'indexation dans LocMate, tels qu'ils sont dans le code
+(packages/shared/src/messages/fr.ts, bloc « indexation »). Les passages entre ${ } sont
+remplacés à l'affichage : une date, un montant, un indice.
+
+indexation: {
+  indices: { icc: 'ICC (coût de la construction)', irl: 'IRL (révision des loyers)' },
+  indicesShort: { icc: 'ICC', irl: 'IRL' },
+  methods: {
+    chain: 'En chaîne : depuis le loyer et l’indice de la révision précédente',
+    base: 'Depuis la base : toujours depuis le loyer et l’indice de base du bail',
+  },
+  directions: {
+    symmetric: 'À la hausse comme à la baisse',
+    upward_only: 'À la hausse seulement',
+  },
+  criteria: {
+    journal_officiel: 'Publié au Journal officiel',
+    insee: 'Publié par l’INSEE',
+  },
+  sources: {
+    insee_bdm: 'INSEE (banque de données macro-économiques)',
+    insee_api: 'INSEE (api.insee.fr)',
+    manual: 'Saisie manuelle de l’agence',
+  },
+  /** The group row of the panel « Aujourd’hui » (the mockup's `group-indexation`). */
+  group: {
+    title: (count: number) => `Indexations à appliquer · ${count}`,
+    late: (count: number) => `${count} en retard`,
+    from: (date: string) => `à partir du ${date}`,
+  },
+  dialog: {
+    title: 'Indexation à appliquer',
+    subtitle: (count: number) =>
+      `${count} à traiter · affichées un mois avant la date anniversaire`,
+    all: '← Toutes les indexations',
+    empty: 'Tout est traité.',
+    loading: 'Chargement des indexations…',
+    row: (date: string, index: string) => `Révision au ${date} · ${index}`,
+    currentRent: (rent: string) => `loyer actuel ${rent}`,
+    toApply: 'À appliquer',
+    inDays: (days: number) => `Dans ${days} j`,
+    overdue: (count: number) => `${count} révisions en retard : la plus ancienne d’abord`,
+    header: (reference: string, rent: string, charges: string, date: string) =>
+      `Bail ${reference} · loyer ${rent} + ${charges} de charges · révision au ${date}`,
+    headerWithoutAmounts: (reference: string, date: string) =>
+      `Bail ${reference} · révision au ${date}`,
+    reference: (quarter: string) => `Indice de référence (${quarter})`,
+    newIndex: (quarter: string) => `Nouvel indice (${quarter}, même trimestre)`,
+    referenceFrom: {
+      base: 'indice de base du bail',
+      previous: (date: string) => `indice de la révision du ${date}`,
+    },
+    placeholderNew: 'Publié par l’INSEE',
+    invents: 'Valeurs publiées par l’INSEE : LocMate n’en invente aucune.',
+    clause: (index: string, months: number) => `${index} · tous les ${months} mois`,
+    floor: (percent: string) => `plancher ${percent} %`,
+    cap: (percent: string) => `plafond ${percent} %`,
+    sourceRead: (date: string) => `Source : Insee, données mises à jour le ${date}`,
+    sourceJournal: (date: string) => `Journal officiel du ${date}`,
+    openSource: 'Voir la source',
+    waits: {
+      not_published: (quarter: string) =>
+        `Indice du ${quarter} pas encore publié : la révision est due, le loyer en cours reste facturé jusqu’à sa parution.`,
+      reading_failed:
+        'L’INSEE n’a pas pu être lu : saisissez la valeur publiée et l’adresse où vous l’avez lue.',
+      provisional: (quarter: string) =>
+        `La valeur du ${quarter} est provisoire : la révision attend la valeur définitive.`,
+      series_stopped:
+        'L’INSEE a arrêté la série : un indice de substitution est à décider avant toute révision.',
+      missing: (quarter: string) =>
+        `Le ${quarter} manque à la série de LocMate, qui tient des trimestres plus récents : saisissez la valeur publiée et l’adresse où vous l’avez lue, ou faites charger l’historique de l’indice.`,
+    },
+    lastReading: {
+      failed: (date: string, error: string) =>
+        `Dernière lecture de l’INSEE, le ${date} : échec (${error}).`,
+      ok: (date: string) => `Dernière lecture de l’INSEE le ${date}.`,
+    },
+    manualValue: 'Valeur publiée (saisie)',
+    manualHint: {
+      icc: 'Un nombre entier, sans point ni virgule : 2103.',
+      irl: 'Deux décimales : 148,37.',
+    },
+    manualUrl: 'Adresse de la publication',
+    manualJournal: 'Date du Journal officiel (facultative)',
+    compute: 'Calculer',
+    manualConfirm: (value: string, quarter: string, variation: string) =>
+      `Je confirme la valeur saisie : ${value} pour le ${quarter}, soit une variation de l’indice de ${variation}.`,
+    manualSource: 'Saisie manuelle : la révision et le courrier le mentionnent.',
+    distortion: (expected: string, days: number) =>
+      `Clause à vérifier : la première révision tombe à ${days} jours du ${expected}, une période après la base. L’indice varierait sur une autre durée que le loyer (distorsion). À valider par un juriste.`,
+    distortionConfirm: 'J’ai vérifié la clause : sa première révision s’applique ainsi.',
+    referencePublished: (quarter: string, retained: string, published: string) =>
+      `Écart sur l’indice du ${quarter} : ${retained} retenu (clause du bail ou saisie manuelle), ${published} publié par l’INSEE. La révision calcule avec la valeur retenue : vérifiez la clause.`,
+    legalCap:
+      'Bail en loi n° 1.235 : la hausse annuelle ne peut excéder la variation de la moyenne sur quatre trimestres de l’IPC (art. 20). Plafond légal à vérifier.',
+    legalCapConfirm: 'J’ai vérifié le plafond légal : la hausse le respecte.',
+    decrease:
+      'L’indice baisse et le bail ne prévoit pas de plancher : je confirme la baisse du loyer.',
+    decreaseBounded:
+      'Le loyer baisse dans la limite prévue au bail : je confirme la baisse du loyer.',
+    lines: 'Avis déjà émis',
+    redrawn: 'redessiné au nouveau loyer',
+    inCatchUp: 'dans le rappel',
+    catchUpTitle: (amount: string) => `Rappel depuis la date de révision : ${amount}`,
+    catchUpTarget: (date: string) => `Appelé sur une ligne séparée de l’avis du ${date}.`,
+    catchUpNext: 'Appelé sur une ligne séparée du prochain avis émis.',
+    catchUpCall: 'Appeler le rappel sur l’avis suivant',
+    catchUpWaive: 'Ne pas appeler le rappel',
+    catchUpNote: 'Motif (obligatoire)',
+    letter: 'Courrier au locataire',
+    letterHint:
+      'Le courrier est rangé dans les documents du locataire. Comme les avis, rien ne lui est remis tant que l’envoi n’est pas en place.',
+    apply: 'Valider et envoyer au locataire',
+    applying: 'Application…',
+    waive: 'Ne pas appliquer cette révision',
+    waiveTitle: 'Ne pas appliquer cette révision',
+    waiveNote: 'Motif (obligatoire)',
+    waiveConfirm: 'Confirmer',
+    readOnly: 'L’administrateur ou le comptable applique l’indexation.',
+    applied: (rent: string) => `Indexation appliquée · nouveau loyer ${rent}`,
+    waived: 'Révision laissée de côté',
+  },
+  /** The lines of the result, as the mockup's `zM` explains it. */
+  explain: {
+    chain: (rent: string, next: string, reference: string, raw: string, variation: string) =>
+      `Loyer de référence ${rent} × ${next} ÷ ${reference} = ${raw} (variation ${variation})`,
+    base: (rent: string, next: string, reference: string, raw: string, variation: string) =>
+      `Loyer de base ${rent} × ${next} ÷ ${reference} = ${raw} (variation de l’indice ${variation})`,
+    floor: (percent: string) =>
+      `Plancher contractuel de ${percent} % retenu car supérieur à la variation de l’indice`,
+    cap: (percent: string) => `Plafond contractuel de ${percent} % appliqué`,
+    upwardOnly: (rent: string) => `Clause à la hausse seulement : le loyer reste à ${rent}`,
+    toValidate:
+      'Indice en baisse et pas de plancher au bail : résultat à valider par l’agence avant application',
+    retained: (rent: string) => `Loyer révisé retenu : ${rent}`,
+  },
+  /** The letter of the mockup (its `rY`), « Madame, Monsieur, » without a civility in our data. */
+  letter: {
+    title: 'Révision annuelle du loyer',
+    greeting: 'Madame, Monsieur,',
+    body: (index: string, date: string) =>
+      `Conformément à la clause d’indexation de votre bail (${index}), votre loyer est révisé au ${date}.`,
+    indices: (reference: string, next: string, variation: string) =>
+      `Indice de référence : ${reference} · nouvel indice : ${next} · variation appliquée : ${variation}.`,
+    floor: (percent: string) => ` (plancher de ${percent} % prévu au bail)`,
+    cap: (percent: string) => ` (plafond de ${percent} % prévu au bail)`,
+    referencePublished: (published: string, quarter: string) =>
+      `La valeur publiée par l’INSEE pour le ${quarter} est ${published} ; l’indice de référence retenu est celui prévu au bail ou à la révision précédente.`,
+    manual: {
+      reading_failed:
+        'Nouvel indice en saisie manuelle par l’agence, l’INSEE n’ayant pu être lu.',
+      missing:
+        'Nouvel indice en saisie manuelle par l’agence, d’après la publication de l’INSEE : ce trimestre manque à l’historique des indices de LocMate.',
+    },
+    rent: (before: string, after: string, date: string) =>
+      `Loyer mensuel : ${before} → ${after} à compter du ${date}. Les charges sont inchangées.`,
+    next: 'Vos prochains avis d’échéance tiendront compte de ce montant.',
+    closing: 'Bien cordialement,',
+    fileName: (date: string) => `revision-loyer-${date}.pdf`,
+    tooLong: 'Le courrier ne tient pas sur une page : raccourcissez-le.',
+  },
+  /** Points of the notices (specification § 12). */
+  notice: {
+    awaited: (date: string, quarter: string) =>
+      `Révision du ${date} due : indice du ${quarter} attendu, loyer en cours facturé`,
+    upcoming: (date: string, from: string) =>
+      `Révision du ${date} applicable à partir du ${from} : loyer en cours facturé, l’écart rattrapé à l’application`,
+    revisedWithin: (date: string, days: number, periodDays: number) =>
+      `Révision au ${date} en cours de période : nouveau loyer sur ${days} jours sur ${periodDays}`,
+    message: (date: string, before: string, after: string) =>
+      `Votre loyer est révisé à compter du ${date} : ${before} → ${after} (détail dans l’avis).`,
+    blockedLink: 'Appliquer les indexations',
+  },
+  /** The clause of a lease and its history, on the sheet of the unit. */
+  lease: {
+    title: 'Indexation du loyer',
+    none: 'Pas d’indexation',
+    incomplete:
+      'Clause d’indexation incomplète : indice de base, trimestre, première révision ou méthode à renseigner.',
+    clause: (index: string, quarter: string, value: string) =>
+      `${index} · indice de base du ${quarter} : ${value}`,
+    firstRevision: (date: string, months: number) =>
+      `Première révision le ${date}, puis tous les ${months} mois`,
+    next: (date: string) => `Prochaine révision le ${date}`,
+    noNext: 'Aucune révision prévue avant la fin du bail',
+    history: 'Révisions',
+    noHistory: 'Aucune révision enregistrée.',
+    columns: {
+      date: 'Date d’effet',
+      indices: 'Indices',
+      rent: 'Loyer',
+      decision: 'Décision',
+    },
+    applied: 'Appliquée',
+    waived: 'Laissée de côté',
+    catchUp: (amount: string) => `rappel ${amount}`,
+    catchUpWaived: 'rappel non appelé',
+    letter: 'Courrier',
+    lettersTitle: 'Courriers de révision du loyer',
+    noLetters: 'Aucun courrier de révision.',
+    letterName: (date: string, place: string) => `Révision du loyer au ${date} · ${place}`,
+    edit: 'Modifier la clause',
+    define: 'Renseigner la clause',
+    amend: 'Avenant à la clause',
+    locked:
+      'Une révision a été décidée : la clause ne change plus que par un avenant, qui repart d’une base postérieure à la dernière révision.',
+    distortion: (expected: string, days: number) =>
+      `Clause en distorsion : la première révision tombe à ${days} jours du ${expected}, une période après la base. À valider par un juriste ; la première révision demandera une confirmation.`,
+    basePublished: (quarter: string, typed: string, published: string) =>
+      `La valeur de base saisie pour le ${quarter}, ${typed}, n’est pas celle publiée par l’INSEE, ${published}. La révision calcule avec la valeur saisie : vérifiez la clause.`,
+    typedPublished: (quarter: string, typed: string, published: string) =>
+      `La valeur saisie à la main pour le ${quarter}, ${typed}, n’est pas celle publiée depuis par l’INSEE, ${published}. La révision garde la valeur saisie : vérifiez-la.`,
+    publishedSince: (published: string) => `valeur publiée depuis par l’INSEE : ${published}`,
+
+    form: {
+      title: 'Clause d’indexation',
+      index: 'Indice',
+      noIndex: 'Pas d’indexation',
+      baseQuarter: 'Trimestre de l’indice de base',
+      baseYear: 'Année',
+      baseValue: 'Valeur de l’indice de base',
+      baseDate: 'Date de la base',
+      baseRent: 'Loyer mensuel de base',
+      firstRevision: 'Première révision',
+      period: 'Fréquence (mois)',
+      method: 'Calcul',
+      direction: 'Sens',
+      floor: 'Plancher : l’indexation ne sera jamais inférieure à',
+      floorRate: 'Plancher (%)',
+      cap: 'Plafond (%) (facultatif)',
+      criterion: 'Date de publication retenue',
+      suggested: (quarter: string, value: string) =>
+        `Dernier indice publié au début du bail : ${quarter}, ${value}`,
+      save: 'Enregistrer la clause',
+      saved: 'Clause enregistrée.',
+      amendmentNote: 'Avenant : date et objet (obligatoire)',
+      saveAmendment: 'Enregistrer l’avenant',
+    },
+  },
+  errors: {
+    incomplete: 'La clause d’indexation du bail est incomplète.',
+    noRevision: 'Aucune révision n’est à appliquer pour ce bail.',
+    notYet: 'Cette révision n’est pas encore à appliquer (un mois avant sa date).',
+    changed: 'La révision a changé depuis l’affichage : rechargez-la.',
+    awaited: 'L’indice de la révision n’est pas encore disponible.',
+    manualNotAllowed:
+      'La saisie à la main n’est possible que si l’INSEE n’a pas pu être lu après la parution prévue du trimestre.',
+    manualFormat: {
+      icc: 'Valeur de l’ICC invalide : un nombre entier, sans point ni virgule (2103).',
+      irl: 'Valeur de l’IRL invalide : deux décimales (148,37).',
+    },
+    manualRange: (quarter: string, value: string) =>
+      `Valeur invraisemblable : à plus de 25 % de la dernière valeur connue (${quarter} : ${value}). Vérifiez la saisie.`,
+    manualUnconfirmed: 'Confirmez la valeur saisie à la main.',
+    outOfRange: 'Le loyer calculé sort des montants possibles : vérifiez la clause et l’indice.',
+    distortionUnconfirmed:
+      'Vérifiez la clause en distorsion avant d’appliquer sa première révision.',
+    decreaseUnconfirmed: 'Confirmez la baisse du loyer.',
+    legalCapUnconfirmed: 'Vérifiez le plafond légal de la loi n° 1.235 avant d’appliquer.',
+    decided: 'Cette révision a déjà été traitée.',
+    termsAfterDecisions:
+      'Des révisions ont été appliquées : la base de la clause doit être postérieure à la dernière.',
+    termsLocked:
+      'Une révision a été décidée sur ce bail : sa clause ne change plus que par un avenant.',
+    notAmendable: 'Aucune révision n’a été décidée : modifiez la clause elle-même.',
+  },
+},

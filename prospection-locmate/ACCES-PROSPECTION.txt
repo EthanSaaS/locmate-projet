@@ -1,0 +1,12 @@
+LocMate Prospection : accès en ligne
+Adresse : https://prospection.2-25-9-43.sslip.io
+
+Identifiant : ethan
+Mot de passe : 43aP-3dW5-wLZF-hja3
+
+Identifiant : maxime
+Mot de passe : jBwx-9V2D-FB7X-cfTA
+
+Les traits d’union font partie du mot de passe.
+Pour changer un mot de passe ou créer un accès : demander à Claude, ou sur le serveur « node tools/user.mjs <identifiant> ».
+Ne pas envoyer ce fichier par e-mail ; transmettre son accès à Maxime de vive voix ou par messagerie chiffrée.

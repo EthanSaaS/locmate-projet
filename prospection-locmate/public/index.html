@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocMate Prospection</title>
+<link rel="icon" href="logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="side">
+    <a class="brand" href="#compteur"><img src="logo-mark.svg" alt="" width="28" height="28"><span>LocMate</span><small>Prospection</small></a>
+    <nav id="nav">
+      <p class="nav-title">Suivi</p>
+      <a href="#compteur" data-route="compteur" data-nav="compteur">Compteur</a>
+      <a href="#suivi" data-route="suivi" data-nav="suivi">Tableau de bord</a>
+      <p class="nav-title">Prospection</p>
+      <a href="#agences" data-route="agences" data-nav="agences">Agences</a>
+      <a href="#modeles" data-route="modeles" data-nav="modeles">Modèles</a>
+      <a href="#messages" data-route="messages" data-nav="messages">Messages <b class="count soft" id="nav-msg" hidden></b></a>
+      <a href="#envois" data-route="envois" data-nav="envois">Envois <b class="count" id="nav-send" hidden></b></a>
+      <a href="#reponses" data-route="reponses" data-nav="reponses">Réponses <b class="count" id="nav-unread" hidden></b></a>
+      <p class="nav-title">Démos</p>
+      <a href="demos/">Rendez-vous et disponibilités</a>
+      <p class="nav-title">&nbsp;</p>
+      <a href="#reglages" data-route="reglages" data-nav="reglages">Réglages</a>
+    </nav>
+    <div class="side-foot" id="side-foot"></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="drawer-wrap" id="drawer-wrap" hidden><div class="drawer" id="drawer" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

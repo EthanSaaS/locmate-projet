@@ -1,0 +1,47 @@
+/* Fond ciel LocMate. Polices : Bricolage Grotesque (titres), Plus Jakarta Sans (texte). */
+:root {
+  --lm-ink: #0a1430;
+  --lm-clouds:
+    url('../ciel/c1.webp') right -70px top 26px / 460px auto no-repeat,
+    url('../ciel/c2.webp') left -90px top 70px / 330px auto no-repeat,
+    url('../ciel/c3.webp') left 30% top -4px / 170px auto no-repeat;
+  /* Dégradé long (1 500 px) : sur les pages longues, le bas reste légèrement bleuté */
+  --lm-sky:
+    radial-gradient(50% 360px at 82% 0px, rgba(150, 196, 255, 0.45), rgba(150, 196, 255, 0) 72%) top / 100% 600px no-repeat,
+    linear-gradient(180deg, #6aa6f4 0px, #8fbcf6 160px, #b4d2fa 420px, #d6e7fd 760px, #e6effd 1150px, #f1f6fe 1500px) top / 100% 1500px no-repeat;
+}
+
+/* Pages du produit : à poser sur le conteneur qui défile */
+.lm-sky {
+  background: var(--lm-clouds), var(--lm-sky), #f1f6fe;
+  background-attachment: local; /* le ciel défile avec la page */
+}
+
+/* Titre de page posé sur le ciel */
+.lm-sky h1 {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 650;
+  font-size: 46px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--lm-ink);
+}
+.lm-sky h1 + p {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--lm-ink);
+  opacity: 0.82;
+}
+
+/* Écran de connexion : ciel plus soutenu, plein écran */
+.lm-sky-login {
+  min-height: 100vh;
+  background:
+    url('../ciel/c1.webp') right -120px bottom 40px / 640px auto no-repeat,
+    url('../ciel/c2.webp') left -110px bottom 120px / 440px auto no-repeat,
+    url('../ciel/c3.webp') left 12% top 90px / 210px auto no-repeat,
+    url('../ciel/c2.webp') right 8% top 40px / 250px auto no-repeat,
+    radial-gradient(58% 420px at 80% 0%, rgba(150, 196, 255, 0.6), rgba(150, 196, 255, 0) 72%),
+    linear-gradient(180deg, #2f76ee 0%, #5c9af2 26%, #86b6f6 54%, #c9dffc 80%, #f1f7ff 100%);
+}
