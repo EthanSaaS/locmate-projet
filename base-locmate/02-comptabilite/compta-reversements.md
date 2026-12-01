@@ -23,7 +23,7 @@ Ne sont jamais reversés : les dépôts de garantie (détenus pour les locataire
 
 Le **solde reporté** explique chaque mouvement non réglé avec le reversement précédent : date, libellé, lot, montant, raison.
 
-**Au reversement d'un propriétaire** (et seulement le sien), sa facture d'honoraires se crée : ses honoraires sont alors connus (`transmitReversements`, `reversementDocs` dans `store.ts`). Chaque propriétaire avance à son rythme, selon l'arrivée de ses loyers ; il n'y a pas de date commune.
+**Honoraires : une facture par propriétaire, un récapitulatif du mois.** Au reversement d'un propriétaire (et seulement le sien), sa facture d'honoraires se crée, car ses honoraires sont alors connus : numéro `HON-AAAA-MM-nn`. Le document du mois est un récapitulatif : le total des factures déjà émises, provisoire tant que des propriétaires restent à reverser, définitif quand tous le sont. Le virement des honoraires du compte mandant vers le compte de l'agence se fait par lots, sur plusieurs jours, sur la base des factures émises moins ce qui est déjà viré, jamais sur un total mensuel qui compterait des propriétaires pas encore reversés. Les revenus et la TVA de l'agence restent calculés sur les loyers encaissés (`feesIssuedTTC`, `selectors.ts`, `AgencyIncome.tsx`).
 
 **Reversement calculé = loyer encaissé par l'agence.** Un propriétaire dont aucun loyer n'est identifié (net nul) n'est ni calculé ni validable : l'écran affiche « Loyer non encaissé ». L'alerte « Reversements calculés · N » (Carte, « Cette semaine ») compte les propriétaires au net positif et au statut calculé (`toValidateReversements`, `selectors.ts`).
 
