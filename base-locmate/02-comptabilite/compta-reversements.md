@@ -25,6 +25,10 @@ Le **solde reporté** explique chaque mouvement non réglé avec le reversement 
 
 **Au reversement d'un propriétaire** (et seulement le sien), sa facture d'honoraires se crée : ses honoraires sont alors connus (`transmitReversements`, `reversementDocs` dans `store.ts`). Chaque propriétaire avance à son rythme, selon l'arrivée de ses loyers ; il n'y a pas de date commune.
 
+**Reversement calculé = loyer encaissé par l'agence.** Un propriétaire dont aucun loyer n'est identifié (net nul) n'est ni calculé ni validable : l'écran affiche « Loyer non encaissé ». L'alerte « Reversements calculés · N » (Carte, « Cette semaine ») compte les propriétaires au net positif et au statut calculé (`toValidateReversements`, `selectors.ts`).
+
+**Deux familles d'alertes.** Celles qui suivent le calendrier de l'agence (avis, fenêtre des reversements, rapprochements, relances globales) et celles qui suivent ce que LocMate identifie dans le relevé bancaire (quittances prêtes, reversements calculés, relevés de gestion prêts).
+
 **Document pour la banque.** Chaque envoi de virements produit un ordre de virements numéroté (`OV-date-n`, `transferOrderHtml` dans `financeDocs.ts`) : bénéficiaires, IBAN, montants, total, cases de signature du responsable et cachet. L'agence peut en envoyer plusieurs, sur plusieurs jours, selon les loyers encaissés. L'écran Reversements garde la liste des ordres déjà envoyés, chacun réimprimable.
 
 **Relevés de gestion.** Les charges courantes se saisissent au fil du mois : au début du mois suivant, tous les relevés des propriétaires déjà reversés sont prêts (alerte « N relevés de gestion prêts à envoyer » dans « Cette semaine » ; `releveReady` dans `selectors.ts`). Pour les autres, le loyer n'a pas été encaissé.
