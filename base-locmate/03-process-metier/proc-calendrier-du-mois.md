@@ -3,7 +3,7 @@ id: PROC-CALENDRIER-DU-MOIS
 titre: Le calendrier du mois de l'agence
 rubrique: 03-process-metier
 statut: acquis
-mis_a_jour: 2026-12-01
+mis_a_jour: 2026-12-03
 liens: [AUTO-CALENDRIER-ALERTES, PROC-APPEL-LOYERS, COMPTA-RAPPROCHEMENT, COMPTA-REVERSEMENTS]
 sources: [maquette/src/data/calendar.ts, maquette/src/lib/monthCalendar.ts, maquette/src/domain/install.ts]
 ---
@@ -22,6 +22,8 @@ Les deux rapprochements restent des dates uniques : dernier jour du mois, ou jou
 Les reversements sont faits quand aucun propriétaire ayant un net positif n'attend plus son virement. Les avis et le rapprochement bancaire se marquent faits à la main.
 
 Tant que les soldes de départ ne sont pas validés à l'installation, les reversements restent fermés.
+
+**Cycle de référence (3/12/2026).** 1) À la date de l'agence, les avis d'échéance de tous les baux dont une période commence se créent (fréquence du bail : mensuelle, trimestrielle — la plus courante —, semestrielle ou annuelle), avec les sommes connues ce jour-là. 2) Chaque loyer reçu en entier crée sa quittance. 3) À partir de la date des relevés, le relevé de gestion de chaque propriétaire se crée au fur et à mesure de ses loyers. 4) L'agence joint les factures au relevé (un seul PDF) et le valide ; LocMate calcule alors le reversement des relevés validés dont les loyers sont reçus, puis les virements se transmettent à la banque. Le relevé n'est jamais provisoire : il porte pour le bien les mêmes sommes que l'avis d'échéance du locataire. Aucune étape n'attend que les autres propriétaires aient fini. Ce qui arrive après la création d'un document va au suivant, avec un libellé explicite ; en comptabilité l'opération reste à son mois. La maquette ne suit pas encore ce cycle sur plusieurs points (voir le document développeurs).
 
 ## Chiffres, délais, cas
 | Rendez-vous | Jour par défaut |
