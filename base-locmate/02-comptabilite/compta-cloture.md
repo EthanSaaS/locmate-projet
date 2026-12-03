@@ -15,6 +15,8 @@ sources: [maquette/src/lib/annual.ts, maquette/src/lib/compta.test.ts, maquette/
 ## Ce qu'il faut savoir
 **Clôture du mois.** Valider le rapprochement du mois enregistre qui, quand et combien d'écritures. Les comptes restent ouverts : « ce qui n'est pas lettré reste en alerte et sera lettré au relevé suivant, avec son libellé. » Le **lettrage** relie une écriture à son règlement. L'accueil Finances affiche alors le bilan du mois (« Rien n'a empêché la clôture. », « Reporté sur le mois suivant »).
 
+**Corriger un mois déjà validé.** Une erreur sur un mois validé (mauvais locataire, mauvais propriétaire ou mauvais montant) se corrige sur le mois en cours : l'écriture corrective porte « corrige <mois> » et apparaît sur une ligne à part du relevé de gestion suivant. Le mois validé et les documents déjà envoyés ne changent pas. Décidé le 03/12/2026.
+
 **Clôture de l'exercice.** Elle se fait après celle de décembre. Elle verrouille les écritures de l'année et reprend les soldes sur l'exercice suivant. Un document « Clôture AAAA · à-nouveaux au 1er janvier AAAA+1 » est généré.
 
 **Les à-nouveaux** sont les soldes repris au 1er janvier :

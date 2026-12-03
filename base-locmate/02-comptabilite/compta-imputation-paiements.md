@@ -15,6 +15,8 @@ sources: [maquette/src/lib/finance.ts, maquette/src/lib/compta.test.ts]
 ## Ce qu'il faut savoir
 **Le plus ancien d'abord.** Un paiement de loyer solde l'avis ouvert le plus ancien du locataire, puis le suivant, et ainsi de suite. S'il dépasse tout ce qui est dû, l'excédent (trop-perçu) reste sur le dernier avis. Règle validée par l'utilisateur le 19/11/2026.
 
+**Trop-perçu reporté par défaut.** Un trop-perçu se reporte par défaut sur le document suivant : le prochain avis d'échéance s'il vient du locataire, le prochain relevé de gestion s'il concerne le propriétaire. Le remboursement reste possible, au choix du gestionnaire. Décidé le 03/12/2026.
+
 **Prorata du TTC.** Un paiement partiel ne paie pas « d'abord le loyer » ou « d'abord les charges ». Chaque euro reçu se répartit dans les proportions de l'avis : loyer, charges, TVA. Règle validée avec le cabinet le 23/11/2026.
 
 Cette répartition compte : les honoraires se calculent sur la part loyer, et la TVA reçue revient au propriétaire.

@@ -19,7 +19,7 @@ LocMate est pensé pour un gestionnaire non comptable : il suit des opérations 
 
 **L'appel de loyer est un document, pas une écriture.** L'avis d'échéance ne crée rien en comptabilité. L'écriture naît au paiement.
 
-**Rien n'est jamais supprimé.** Une erreur se corrige par une écriture corrective tracée (correction ou annulation), avec son motif et son auteur.
+**Rien n'est jamais supprimé.** Une erreur se corrige par une écriture corrective tracée (correction ou annulation), avec son motif et son auteur. La trace reste sur l'opération elle-même (historique) : pas de journal des corrections à part (décidé le 03/12/2026).
 
 Chaque écriture porte un libellé explicite (« Loyer septembre 2026 reçu en octobre · … », « Paiement partiel loyer … »).
 

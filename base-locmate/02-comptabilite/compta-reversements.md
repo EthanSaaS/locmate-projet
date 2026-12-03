@@ -37,6 +37,8 @@ Le **solde reporté** explique chaque mouvement non réglé avec le reversement 
 
 **Cycle codé le 3/12/2026 (remplace les paragraphes ci-dessus quand ils disent autre chose).** Relevé créé automatiquement à partir de la date des relevés, dès qu'un loyer du propriétaire est reçu ; la validation du relevé émet la facture d'honoraires et calcule le reversement ; plusieurs ordres de virements peuvent attendre leur transmission. Le relevé porte tout ce qui s'est passé sur le bien dans le mois : charges du propriétaire déduites, charges du locataire avancées (« à rembourser par le locataire ») puis rendues au remboursement ; une dépense saisie après validation passe au relevé suivant, l'écriture reste à son mois.
 
+**Corriger une charge.** Sur chaque facture (Finances › Opérations), « qui la supporte » (propriétaire, locataire, agence) et « réglée par » (compte du lot, avance de l'agence, à part) se choisissent à l'import et se corrigent ensuite. Réglée à part : sur le relevé pour information, sans effet sur le net, absente de l'avis. Relevé déjà validé : la correction est portée sur le suivant, en régularisation.
+
 ## Chiffres, délais, cas
 | Élément | Valeur |
 |---|---|
