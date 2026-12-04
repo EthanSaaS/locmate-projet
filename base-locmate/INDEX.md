@@ -1,12 +1,12 @@
 # Index des fiches
 
-197 fiches. Fichier généré : ne pas modifier à la main, lancer `node base-locmate/outils/generer-index.mjs` après avoir ajouté ou modifié une fiche.
+198 fiches. Fichier généré : ne pas modifier à la main, lancer `node base-locmate/outils/generer-index.mjs` après avoir ajouté ou modifié une fiche.
 
 Légende : ◐ = contient un point à trancher.
 
 ## Sommaire
 - [Droit monégasque](#droit-monégasque) · 18 fiches
-- [Comptabilité](#comptabilité) · 30 fiches
+- [Comptabilité](#comptabilité) · 31 fiches
 - [Process métier](#process-métier) · 27 fiches
 - [Automatisations](#automatisations) · 26 fiches
 - [Documents](#documents) · 25 fiches
@@ -46,6 +46,7 @@ Légende : ◐ = contient un point à trancher.
 | [La comptabilité est tenue par lot, le propriétaire n'est qu'un regroupement](02-comptabilite/compta-compte-du-lot.md) | Chaque bien a son propre compte (467 + lot). Tout y passe : loyers, honoraires, factures, reversements. Le compte d'un propriétaire n'est que la somme de ses lots. |
 | [Le relevé de compte du locataire](02-comptabilite/compta-compte-locataire.md) | Ce que doit un locataire se suit par ses échéances, pas par un compte comptable. Son relevé liste, ligne par ligne, ce qui lui a été appelé, ce qu'il a payé et son solde. |
 | [Les contrôles du mois (rapprochement du mois)](02-comptabilite/compta-controles-mois.md) | Chaque mois, LocMate vérifie que tout ce que les locataires devaient est arrivé et que tout ce qui est dû aux propriétaires est reversé. Rien ne bloque : ce qui manque reste en alerte le mois suivant. |
+| [Corriger une opération passée](02-comptabilite/compta-corrections.md) | On ne supprime rien et on ne touche jamais à la banque. Une correction annule ce qui a été passé et passe la bonne écriture, avec un motif obligatoire. Si le mois est validé, la correction va sur le mois suivant. |
 | ◐ [Le cycle d'un loyer, de l'échéance au reversement](02-comptabilite/compta-cycle-loyer.md) | Un loyer suit toujours le même chemin : appel (avis d'échéance), encaissement lu sur le relevé, rapprochement, inscription au compte du lot, honoraires, puis reversement au propriétaire. |
 | [Dépôts de garantie, détenus à part et jamais reversés](02-comptabilite/compta-depots-garantie.md) | Le dépôt de garantie appartient au locataire. L'agence le garde sur le compte mandant, dans un compte par bail, sans jamais le reverser au propriétaire. À la sortie, on retient ce qui est dû puis on restitue le reste. |
 | ◐ [Deux comptabilités séparées, gestion et agence, et leur plan de comptes](02-comptabilite/compta-deux-comptabilites.md) | LocMate tient une comptabilité de gestion (l'argent des propriétaires et des locataires) et une comptabilité de l'agence (ses honoraires, sa TVA, ses avances). Le système a été revu avec le cabinet comptable le 26/11/2026. |

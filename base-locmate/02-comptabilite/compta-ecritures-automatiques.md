@@ -38,6 +38,7 @@ Chaque écriture porte un libellé explicite (« Loyer septembre 2026 reçu en o
 | Restitution du dépôt | 165 du bail / 512100 | Gestion |
 | Liquidation de la TVA de l'agence | 44571 / 44566 + 44551 | Agence, OD |
 | Ligne non reconnue | Aucune écriture : alerte « à identifier » | — |
+| Correction : loyer réaffecté (mauvais locataire, lot, propriétaire ou mois) | 467 du lot d'origine / 467 du bon lot, jamais la banque (voir COMPTA-CORRECTIONS) | Gestion, OD |
 
 ## Dans LocMate
 - Moteur : `useLedger` dans `maquette/src/lib/ledger.ts` (source unique du journal, des comptes et des exports).
