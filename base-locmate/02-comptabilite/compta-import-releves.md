@@ -19,7 +19,9 @@ Monaco est hors du champ de la DSP2, la directive européenne qui oblige les ban
 
 **Doublons.** Chaque ligne reçoit une empreinte : date + montant + libellé normalisé (sans accents, ponctuation ni majuscules). Une ligne déjà vue n'est jamais ajoutée deux fois, même si deux relevés se chevauchent.
 
-**Contrôle des soldes.** L'import affiche le solde initial et le solde final du relevé.
+**Contrôle du solde final.** À chaque import, LocMate vérifie que le solde final lu sur le relevé est égal au dernier solde connu plus les opérations nouvelles. S'ils concordent, le relevé a été lu en entier : « Relevé lu en entier : solde final de … €, il concorde avec le solde calculé par LocMate ». Sinon, l'écart est affiché en rouge (« une opération manque peut-être ») (décidé le 04/12/2026).
+
+**Après l'import, un résumé court.** Le résultat reste minimaliste, pour que l'agence voie que tout est fait et qu'il ne lui reste qu'à vérifier : solde final, opérations identifiées et comptabilisées, à vérifier, non identifiées, doublons, et le bouton « Voir ce qui reste à vérifier ». Un lien « Voir les N opérations lues » déplie, sur demande, l'aperçu ligne par ligne : ce que LocMate a trouvé, et le statut (identifiée, partiellement identifiée, non identifiée, doublon). Le même aperçu est montré avant de confirmer l'import d'un fichier (décidé le 04/12/2026).
 
 **Continuité.** Les relevés doivent se suivre sans trou. Une période manquante est signalée.
 
@@ -34,6 +36,7 @@ Monaco est hors du champ de la DSP2, la directive européenne qui oblige les ban
 
 ## Dans LocMate
 - Bouton « Importer un relevé » → fenêtre « Importer un relevé bancaire » (« Téléchargez le relevé depuis votre banque, puis déposez-le ici… ») : `maquette/src/ui/BankImport.tsx`.
+- Solde final et aperçu replié : `balanceGap` (store, `commitStatement` / `importPendingStatement`), `OpsDetail` dans `maquette/src/ui/BankImport.tsx`. Canvas : « LocMate · Import du relevé : le détail des opérations ».
 - Message si déjà importé : « Ce relevé a déjà été importé : toutes ses opérations existent. Rien ne sera ajouté. »
 - Formats et empreinte : `FORMAT_LABEL`, `fingerprint` dans `maquette/src/data/accounting.ts`.
 - Rythme : `statementCoverage` dans `maquette/src/lib/statements.ts`.
