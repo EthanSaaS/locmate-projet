@@ -3,7 +3,7 @@ id: COMPTA-IMPORT-RELEVES
 titre: Tout part du relevé bancaire déposé par l'agence
 rubrique: 02-comptabilite
 statut: acquis
-mis_a_jour: 2026-11-27
+mis_a_jour: 2026-12-04
 liens: [COMPTA-FONDS-DE-TIERS, COMPTA-RAPPROCHEMENT, COMPTA-PAIEMENT-DECLARE, COMPTA-CONTROLES-MOIS]
 sources: [maquette/src/data/accounting.ts, maquette/src/lib/reconcile.ts, maquette/src/lib/statements.ts, maquette/src/ui/BankImport.tsx]
 ---
@@ -15,7 +15,7 @@ sources: [maquette/src/data/accounting.ts, maquette/src/lib/reconcile.ts, maquet
 ## Ce qu'il faut savoir
 Monaco est hors du champ de la DSP2, la directive européenne qui oblige les banques à ouvrir leurs données. Les agrégateurs bancaires couvrent très mal la place. La V1 repose donc sur l'import du relevé.
 
-**Formats acceptés** : PDF bancaire, CSV, Excel, PDF scanné. Un PDF scanné est lu par OCR (reconnaissance de texte) : chaque rapprochement devra alors être confirmé, rien n'est validé automatiquement.
+**Formats acceptés** : PDF bancaire et CSV, seulement (décidé le 04/12/2026 : Excel et PDF scanné retirés).
 
 **Doublons.** Chaque ligne reçoit une empreinte : date + montant + libellé normalisé (sans accents, ponctuation ni majuscules). Une ligne déjà vue n'est jamais ajoutée deux fois, même si deux relevés se chevauchent.
 
